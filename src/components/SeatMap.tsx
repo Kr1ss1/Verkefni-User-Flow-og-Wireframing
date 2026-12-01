@@ -1,7 +1,15 @@
-import Seat from './Seat.jsx';
+import Seat, { type SeatStatus } from './Seat';
+import type { HallLayout } from '../data';
 
-export default function SeatMap({ layout, takenSeats, selectedSeats, onToggleSeat }) {
-  const statusOf = (id) =>
+interface SeatMapProps {
+  layout: HallLayout;
+  takenSeats: string[];
+  selectedSeats: string[];
+  onToggleSeat: (id: string) => void;
+}
+
+export default function SeatMap({ layout, takenSeats, selectedSeats, onToggleSeat }: SeatMapProps) {
+  const statusOf = (id: string): SeatStatus =>
     takenSeats.includes(id) ? 'taken' : selectedSeats.includes(id) ? 'selected' : 'free';
 
   return (

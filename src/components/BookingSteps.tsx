@@ -1,5 +1,9 @@
-// currentStep byrjar á 1
-export default function BookingSteps({ steps, currentStep }) {
+interface BookingStepsProps {
+  steps: string[];
+  currentStep: number; // byrjar á 1
+}
+
+export default function BookingSteps({ steps, currentStep }: BookingStepsProps) {
   return (
     <div className="c" data-c="BookingSteps">
       <ol className="steps">

@@ -1,7 +1,16 @@
-import { formatPrice } from '../data.js';
+import { formatPrice, type DateOption, type Movie, type Showtime } from '../data';
+
+interface OrderSummaryProps {
+  movie: Movie;
+  showtime: Showtime;
+  date: DateOption;
+  seats?: string[];
+  total?: number;
+  compact?: boolean;
+}
 
 // compact: ein lína (sætaval) · annars fullt yfirlit með verði (greiðsla)
-export default function OrderSummary({ movie, showtime, date, seats = [], total, compact = false }) {
+export default function OrderSummary({ movie, showtime, date, seats = [], total = 0, compact = false }: OrderSummaryProps) {
   if (compact) {
     return (
       <div className="c" data-c="OrderSummary">

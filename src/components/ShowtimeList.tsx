@@ -1,7 +1,13 @@
 import { useNavigate } from 'react-router-dom';
-import ShowtimeButton from './ShowtimeButton.jsx';
+import ShowtimeButton from './ShowtimeButton';
+import type { DateOption, Showtime } from '../data';
 
-export default function ShowtimeList({ showtimes, date }) {
+interface ShowtimeListProps {
+  showtimes: Showtime[];
+  date: DateOption;
+}
+
+export default function ShowtimeList({ showtimes, date }: ShowtimeListProps) {
   const navigate = useNavigate();
   return (
     <section className="c" data-c="ShowtimeList">

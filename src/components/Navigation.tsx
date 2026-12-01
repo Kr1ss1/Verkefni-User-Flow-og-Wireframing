@@ -1,6 +1,17 @@
 import { Link } from 'react-router-dom';
 
-export default function Navigation({ links, isOpen, onClose }) {
+export interface NavLink {
+  to: string;
+  label: string;
+}
+
+interface NavigationProps {
+  links: NavLink[];
+  isOpen: boolean;
+  onClose: () => void;
+}
+
+export default function Navigation({ links, isOpen, onClose }: NavigationProps) {
   if (!isOpen) return null;
   return (
     <nav className="nav" onClick={onClose}>

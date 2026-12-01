@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Navigate, useParams } from 'react-router-dom';
-import MovieDetails from '../components/MovieDetails.jsx';
-import DateSelector from '../components/DateSelector.jsx';
-import ShowtimeList from '../components/ShowtimeList.jsx';
-import { dates, getMovie, getShowtimes } from '../data.js';
+import MovieDetails from '../components/MovieDetails';
+import DateSelector from '../components/DateSelector';
+import ShowtimeList from '../components/ShowtimeList';
+import { dates, getMovie, getShowtimes } from '../data';
 
 // Skref 2 · Kvikmynd & sýningartímar  /mynd/:id
 export default function MoviePage() {

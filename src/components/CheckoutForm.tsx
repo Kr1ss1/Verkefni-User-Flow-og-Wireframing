@@ -1,12 +1,22 @@
-import { useState } from 'react';
-import FormInput from './FormInput.jsx';
-import Button from './Button.jsx';
-import { formatPrice } from '../data.js';
+import { useState, type ChangeEvent, type FormEvent } from 'react';
+import FormInput from './FormInput';
+import Button from './Button';
+import { formatPrice } from '../data';
 
-const empty = { name: '', email: '', card: '', expiry: '', cvc: '' };
+export interface CustomerValues {
+  name: string;
+  email: string;
+  card: string;
+  expiry: string;
+  cvc: string;
+}
 
-function validate(v, terms) {
-  const e = {};
+type FormErrors = Partial<Record<keyof CustomerValues | 'terms', string>>;
+
+const empty: CustomerValues = { name: '', email: '', card: '', expiry: '', cvc: '' };
+
+function validate(v: CustomerValues, terms: boolean): FormErrors {
+  const e: FormErrors = {};
   if (!v.name.trim()) e.name = 'Sláðu inn nafn';
   if (!/^\S+@\S+\.\S+$/.test(v.email)) e.email = 'Ógilt netfang';
   if (v.card.replace(/\s/g, '').length < 16) e.card = 'Kortanúmer þarf 16 tölustafi';
@@ -16,14 +26,19 @@ function validate(v, terms) {
   return e;
 }
 
-export default function CheckoutForm({ onSubmit, total }) {
+interface CheckoutFormProps {
+  onSubmit: (values: CustomerValues) => void;
+  total: number;
+}
+
+export default function CheckoutForm({ onSubmit, total }: CheckoutFormProps) {
   const [values, setValues] = useState(empty);
   const [terms, setTerms] = useState(false);
-  const [errors, setErrors] = useState({});
+  const [errors, setErrors] = useState<FormErrors>({});
 
-  const change = (e) => setValues({ ...values, [e.target.name]: e.target.value });
+  const change = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value });
 
-  const submit = (e) => {
+  const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const found = validate(values, terms);
     setErrors(found);

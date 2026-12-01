@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import HeroSection from '../components/HeroSection.jsx';
-import DateSelector from '../components/DateSelector.jsx';
-import MovieCard from '../components/MovieCard.jsx';
-import { dates, movies, getShowtimes } from '../data.js';
+import HeroSection from '../components/HeroSection';
+import DateSelector from '../components/DateSelector';
+import MovieCard from '../components/MovieCard';
+import { dates, movies, getShowtimes } from '../data';
 
 // Skref 1 · Forsíða  /
 export default function HomePage() {

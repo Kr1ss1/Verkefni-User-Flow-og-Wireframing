@@ -1,17 +1,18 @@
 import { useState } from 'react';
+import type { Booking, Ticket } from './data';
 import { Route, Routes, useLocation } from 'react-router-dom';
-import Header from './components/Header.jsx';
-import Footer from './components/Footer.jsx';
-import HomePage from './pages/HomePage.jsx';
-import MoviePage from './pages/MoviePage.jsx';
-import SeatSelectionPage from './pages/SeatSelectionPage.jsx';
-import CheckoutPage from './pages/CheckoutPage.jsx';
-import ConfirmationPage from './pages/ConfirmationPage.jsx';
+import Header from './components/Header';
+import Footer from './components/Footer';
+import HomePage from './pages/HomePage';
+import MoviePage from './pages/MoviePage';
+import SeatSelectionPage from './pages/SeatSelectionPage';
+import CheckoutPage from './pages/CheckoutPage';
+import ConfirmationPage from './pages/ConfirmationPage';
 
 export default function App() {
   const [showComponents, setShowComponents] = useState(true);
-  const [booking, setBooking] = useState(null); // { showId, seats }
-  const [ticket, setTicket] = useState(null);
+  const [booking, setBooking] = useState<Booking | null>(null);
+  const [ticket, setTicket] = useState<Ticket | null>(null);
   const { pathname } = useLocation();
 
   // Sætaval og greiðsla: einfaldari Header og enginn Footer

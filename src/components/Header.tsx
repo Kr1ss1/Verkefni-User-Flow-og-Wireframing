@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import Navigation from './Navigation.jsx';
+import Navigation, { type NavLink } from './Navigation';
 
-const links = [
+const links: NavLink[] = [
   { to: '/', label: 'Í sýningu' },
   { to: '/', label: 'Væntanlegt' },
   { to: '/', label: 'Bíóhús' },
@@ -10,7 +10,11 @@ const links = [
 ];
 
 // variant="default": ☰ valmynd + leit · variant="checkout": ‹ til baka + ✕ hætta við
-export default function Header({ variant = 'default' }) {
+interface HeaderProps {
+  variant?: 'default' | 'checkout';
+}
+
+export default function Header({ variant = 'default' }: HeaderProps) {
   const [navOpen, setNavOpen] = useState(false);
   const navigate = useNavigate();
 

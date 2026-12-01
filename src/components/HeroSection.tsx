@@ -1,7 +1,14 @@
 import { useNavigate } from 'react-router-dom';
-import Button from './Button.jsx';
+import Button from './Button';
 
-export default function HeroSection({ title, image, ctaText, ctaLink }) {
+interface HeroSectionProps {
+  title: string;
+  image: string;
+  ctaText: string;
+  ctaLink: string;
+}
+
+export default function HeroSection({ title, image, ctaText, ctaLink }: HeroSectionProps) {
   const navigate = useNavigate();
   return (
     <section className="c" data-c="HeroSection">

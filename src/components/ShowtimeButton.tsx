@@ -1,5 +1,13 @@
 // size="sm": lítill tími á MovieCard · size="lg": heil lína með sal og sniði
-export default function ShowtimeButton({ time, hall, format, size = 'sm', onClick }) {
+interface ShowtimeButtonProps {
+  time: string;
+  hall: string;
+  format: string;
+  size?: 'sm' | 'lg';
+  onClick: () => void;
+}
+
+export default function ShowtimeButton({ time, hall, format, size = 'sm', onClick }: ShowtimeButtonProps) {
   if (size === 'lg') {
     return (
       <div className="c" data-c="ShowtimeButton">

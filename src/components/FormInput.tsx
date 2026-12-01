@@ -1,4 +1,16 @@
-export default function FormInput({ label, name, type = 'text', placeholder, value, error, onChange }) {
+import type { ChangeEventHandler } from 'react';
+
+interface FormInputProps {
+  label: string;
+  name: string;
+  type?: string;
+  placeholder?: string;
+  value: string;
+  error?: string;
+  onChange: ChangeEventHandler<HTMLInputElement>;
+}
+
+export default function FormInput({ label, name, type = 'text', placeholder, value, error, onChange }: FormInputProps) {
   return (
     <div className="c" data-c="FormInput">
       <label className="field">

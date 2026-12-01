@@ -1,5 +1,10 @@
-// ticket: { code, movie, date, showtime, seats }
-export default function TicketCard({ ticket }) {
+import type { Ticket } from '../data';
+
+interface TicketCardProps {
+  ticket: Ticket;
+}
+
+export default function TicketCard({ ticket }: TicketCardProps) {
   return (
     <div className="c" data-c="TicketCard">
       <div className="img x qr" aria-label="QR kóði" />

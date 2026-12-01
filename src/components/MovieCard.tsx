@@ -1,8 +1,14 @@
 import { Link, useNavigate } from 'react-router-dom';
-import ShowtimeButton from './ShowtimeButton.jsx';
+import ShowtimeButton from './ShowtimeButton';
+import type { Movie, Showtime } from '../data';
+
+interface MovieCardProps {
+  movie: Movie;
+  showtimes: Showtime[];
+}
 
 // Flýtileið: sýningartími á spjaldinu fer beint í sætaval
-export default function MovieCard({ movie, showtimes }) {
+export default function MovieCard({ movie, showtimes }: MovieCardProps) {
   const navigate = useNavigate();
   return (
     <article className="c" data-c="MovieCard">

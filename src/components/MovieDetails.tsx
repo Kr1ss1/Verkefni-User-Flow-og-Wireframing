@@ -1,4 +1,10 @@
-export default function MovieDetails({ movie }) {
+import type { Movie } from '../data';
+
+interface MovieDetailsProps {
+  movie: Movie;
+}
+
+export default function MovieDetails({ movie }: MovieDetailsProps) {
   return (
     <section className="c" data-c="MovieDetails">
       <div className="img" style={{ height: 130, fontSize: 28, color: '#666' }}>▶</div>

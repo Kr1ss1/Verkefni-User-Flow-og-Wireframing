@@ -1,15 +1,20 @@
 import { useMemo, useState } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
-import BookingSteps from '../components/BookingSteps.jsx';
-import OrderSummary from '../components/OrderSummary.jsx';
-import TicketCounter from '../components/TicketCounter.jsx';
-import SeatMap from '../components/SeatMap.jsx';
-import Button from '../components/Button.jsx';
-import { bookingSteps, dates, formatPrice, getMovie, getShowtime, getTakenSeats, hallLayout } from '../data.js';
+import BookingSteps from '../components/BookingSteps';
+import OrderSummary from '../components/OrderSummary';
+import TicketCounter from '../components/TicketCounter';
+import SeatMap from '../components/SeatMap';
+import Button from '../components/Button';
+import { bookingSteps, dates, formatPrice, getMovie, getShowtime, getTakenSeats, hallLayout, type Booking } from '../data';
+
+interface SeatSelectionPageProps {
+  booking: Booking | null;
+  onContinue: (booking: Booking) => void;
+}
 
 // Skref 3 · Velja sæti  /kaupa/:showId/saeti
-export default function SeatSelectionPage({ booking, onContinue }) {
-  const { showId } = useParams();
+export default function SeatSelectionPage({ booking, onContinue }: SeatSelectionPageProps) {
+  const { showId = '' } = useParams();
   const navigate = useNavigate();
   const showtime = getShowtime(showId);
   const previous = booking?.showId === showId ? booking.seats : [];
@@ -19,13 +24,14 @@ export default function SeatSelectionPage({ booking, onContinue }) {
 
   if (!showtime) return <Navigate to="/" replace />;
   const movie = getMovie(showtime.movieId);
+  if (!movie) return <Navigate to="/" replace />;
 
-  const changeCount = (n) => {
+  const changeCount = (n: number) => {
     setCount(n);
     setSelected((s) => s.slice(0, n));
   };
 
-  const toggleSeat = (id) => {
+  const toggleSeat = (id: string) => {
     setSelected((s) => {
       if (s.includes(id)) return s.filter((x) => x !== id);
       if (s.length >= count) return [...s.slice(1), id]; // fullt: elsta valið víkur

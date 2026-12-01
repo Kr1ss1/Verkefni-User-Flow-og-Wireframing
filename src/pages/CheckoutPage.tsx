@@ -1,12 +1,17 @@
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
-import BookingSteps from '../components/BookingSteps.jsx';
-import OrderSummary from '../components/OrderSummary.jsx';
-import CheckoutForm from '../components/CheckoutForm.jsx';
-import { bookingSteps, dates, getMovie, getShowtime } from '../data.js';
+import BookingSteps from '../components/BookingSteps';
+import OrderSummary from '../components/OrderSummary';
+import CheckoutForm, { type CustomerValues } from '../components/CheckoutForm';
+import { bookingSteps, dates, getMovie, getShowtime, type Booking, type Ticket } from '../data';
+
+interface CheckoutPageProps {
+  booking: Booking | null;
+  onPaid: (ticket: Ticket) => void;
+}
 
 // Skref 4 · Greiðsla  /kaupa/:showId/greidsla
-export default function CheckoutPage({ booking, onPaid }) {
-  const { showId } = useParams();
+export default function CheckoutPage({ booking, onPaid }: CheckoutPageProps) {
+  const { showId = '' } = useParams();
   const navigate = useNavigate();
   const showtime = getShowtime(showId);
 
@@ -14,10 +19,11 @@ export default function CheckoutPage({ booking, onPaid }) {
   if (!showtime || booking?.showId !== showId) return <Navigate to={`/kaupa/${showId}/saeti`} replace />;
 
   const movie = getMovie(showtime.movieId);
+  if (!movie) return <Navigate to="/" replace />;
   const date = dates[showtime.dateId];
   const total = booking.seats.length * showtime.price;
 
-  const pay = (customer) => {
+  const pay = (customer: CustomerValues) => {
     onPaid({
       code: Math.random().toString(36).slice(2, 8).toUpperCase(),
       movie, date, showtime,
