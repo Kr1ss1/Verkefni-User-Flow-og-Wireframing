@@ -1,0 +1,79 @@
+:root {
+  --bg: #f4f4f2; --paper: #fff; --ink: #222; --mute: #888; --line: #bbb; --fill: #e2e2e2;
+  --tag: #1f6feb; --tag-bg: rgba(31, 111, 235, .06);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+
+/* ---------- Rammi (mobile first: fullur skjár, símarammi á stærri skjám) ---------- */
+.toolbar { display: flex; justify-content: center; gap: 8px; padding: 8px; font-size: 13px; color: #555; }
+.phone { background: var(--paper); min-height: 100vh; padding: 10px; position: relative; }
+@media (min-width: 600px) {
+  .phone { max-width: 380px; min-height: 720px; margin: 0 auto 40px; border: 3px solid var(--ink); border-radius: 26px; padding: 14px 12px 18px; }
+  .phone::before { content: ""; display: block; width: 70px; height: 6px; border-radius: 3px; background: var(--ink); margin: 0 auto 10px; }
+}
+
+/* ---------- Component-merkingar (kveikt/slökkt með .show-c) ---------- */
+.c { position: relative; margin: 6px 0; }
+.show-c .c { border: 1.5px dashed var(--tag); background: var(--tag-bg); border-radius: 4px; padding: 16px 6px 6px; }
+.show-c .c::before { content: attr(data-c); position: absolute; top: -1px; left: -1px; background: var(--tag); color: #fff; font: 600 10px/1 ui-monospace, Menlo, monospace; padding: 3px 5px; border-radius: 3px 0 3px 0; z-index: 1; }
+.c.inline { display: inline-block; margin: 2px; vertical-align: top; }
+.show-c .c.inline { padding: 14px 4px 4px; }
+
+/* ---------- Wireframe grunnatriði ---------- */
+.row { display: flex; align-items: center; gap: 6px; }
+.wrap { flex-wrap: wrap; }
+.between { justify-content: space-between; }
+.img { background: var(--fill); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; color: var(--mute); font-size: 11px; flex: none; }
+.img.x { background:
+    linear-gradient(to top right, transparent calc(50% - .5px), var(--line) 50%, transparent calc(50% + .5px)),
+    linear-gradient(to bottom right, transparent calc(50% - .5px), var(--line) 50%, transparent calc(50% + .5px)), var(--fill); }
+.txt { height: 8px; background: #cfcfcf; border-radius: 2px; margin: 5px 0; }
+.title { font-size: 15px; font-weight: 700; margin: 6px 0 2px; }
+.lbl { font-size: 12px; font-weight: 600; margin: 2px 0; }
+.small { font-size: 11px; color: #555; }
+.center { text-align: center; }
+.h { font-size: 13px; font-weight: 700; margin: 10px 2px 2px; }
+.btn { display: block; width: 100%; text-align: center; border: 2px solid var(--ink); background: var(--ink); color: #fff; border-radius: 4px; padding: 9px; font-size: 13px; font-weight: 600; }
+.btn.secondary { background: #fff; color: var(--ink); }
+.btn:disabled { opacity: .35; cursor: not-allowed; }
+.chip { border: 1.5px solid var(--ink); border-radius: 3px; padding: 2px 6px; font-size: 11px; font-weight: 600; background: #fff; }
+.chip.on { background: var(--ink); color: #fff; }
+.icon { width: 26px; height: 26px; border: 1.5px solid var(--ink); border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 13px; background: #fff; padding: 0; }
+.logo { border: 1.5px solid var(--ink); padding: 2px 10px; font-weight: 700; font-size: 12px; letter-spacing: 1px; background: #fff; }
+
+/* Navigation */
+.nav { position: fixed; inset: 0; background: rgba(0,0,0,.25); z-index: 10; }
+.nav ul { list-style: none; margin: 0; padding: 12px; background: #fff; width: 70%; height: 100%; border-right: 2px solid var(--ink); }
+.nav li a { display: block; padding: 8px 4px; border-bottom: 1px solid var(--line); font-size: 14px; }
+
+/* ShowtimeButton */
+.showtime { border: 1.5px solid var(--ink); border-radius: 3px; background: #fff; padding: 2px 6px; font-size: 11px; font-weight: 600; }
+.showtime.lg { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 8px; font-size: 13px; }
+
+/* BookingSteps */
+.steps { display: flex; font-size: 10px; list-style: none; margin: 0; padding: 0; }
+.steps li { flex: 1; text-align: center; border-bottom: 3px solid var(--line); padding-bottom: 3px; color: var(--mute); }
+.steps li.done, .steps li.now { border-color: var(--ink); color: var(--ink); font-weight: 700; }
+
+/* SeatMap + Seat */
+.screen-bar { height: 12px; background: #555; border-radius: 2px; margin: 6px 12px 6px; text-align: center; color: #fff; font-size: 8px; line-height: 12px; letter-spacing: 3px; }
+.seats { display: grid; gap: 4px; padding: 4px 6px; }
+.seat { aspect-ratio: 1; border: 1.5px solid var(--ink); border-radius: 3px 3px 1px 1px; background: #fff; padding: 0; }
+.seat.taken { background: #bbb; border-color: #bbb; cursor: not-allowed; }
+.seat.selected { background: var(--ink); }
+.legend { display: flex; gap: 10px; font-size: 10px; color: #555; justify-content: center; margin-top: 4px; }
+.legend i { display: inline-block; width: 9px; height: 9px; border: 1.5px solid var(--ink); margin-right: 3px; vertical-align: -1px; }
+
+/* FormInput */
+.field { display: block; margin-bottom: 6px; }
+.input { width: 100%; border: 1.5px solid var(--line); border-radius: 3px; padding: 6px; font-size: 13px; background: #fff; margin-top: 2px; }
+.input.invalid { border-color: #c00; }
+.error { color: #c00; font-size: 11px; }
+
+.sticky { border-top: 2px solid var(--ink); margin-top: 10px; padding-top: 6px; }
+.check { width: 48px; height: 48px; border: 2px solid var(--ink); border-radius: 50%; margin: 10px auto 4px; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+.qr { width: 90px; height: 90px; margin: 4px auto; }
+.footer { color: var(--mute); }
